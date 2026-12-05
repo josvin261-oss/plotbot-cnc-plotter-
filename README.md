@@ -40,6 +40,3 @@ the [bom](bom.csv) has the quantities, links and prices in usd, with a $64.62 to
 
 prices and stock were checked on 5 december 2026. the conversion uses the ecb rates from 4 december, about 92.979354 inr per usd. the exact rate and source links are in the csv. check the adapter has a 5.5 x 2.1mm centre-positive plug before buying it.
 
-credits
-
-the printed mechanism comes from [diy machines' cnc drawing machine](https://github.com/DIY-Machines/CNC-DrawingMachine). the original lid lettering is still there. that project also has the detailed build videos and belt routing. this version uses cleaned cad exports, a new assembly layout, updated wiring and a local parts list.
