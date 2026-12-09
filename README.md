@@ -6,13 +6,34 @@ the reason i built this in the first place is honestly just cause ive never been
 
 the assembly
 
-![plotbot assembly layout](assembly.png)
+![plotbot assembly layout](images/assembly.png)
 
-![hack club lid](lid.png)
+![hack club lid](images/lid.png)
 
 right now the drawing area is targeting somewhere around 200mm by 250mm, though thats still a placeholder until i confirm the travel. one axis runs on a linear rail and the other moves a pair of rods through the carriage. the motors run through two tmc2208 drivers, and an sg90 handles the pen lift. the bom uses a 12v 5a supply, with a buck converter set to 5v for the servo and fan.
 
-the [freecad assembly](cad/PlotBot-Assembly.FCStd) includes the printed parts, frame, motors and electronics. its a reconstructed layout, with simplified bought parts and the lid moved aside so the boards are visible. the placements still need a fit check, and it isnt a constrained motion assembly. the [step files](cad/step) are cleaned solids from the original meshes, so they dont have sketch history. the [stls](cad/stl) use millimetres. import them at 100% scale, one of each and two fingerdials. the lid lettering comes from the [hack club flag](https://hackclub.com/brand/). A and B use solid silhouette holes so there arent any loose centres or connecting strips.
+## CAD source
+
+the [FreeCAD assembly source (PlotBot-Assembly.FCStd)](cad/PlotBot-Assembly.FCStd) includes the printed parts, frame, motors and electronics. the motor mounts, bearings and pen slider are lined up with the holes in the parts, and the electronics box sits flat with its lid on. the bought parts are nominal models, so their exact shape can vary with the seller. the rail, arm and pen lift have separate movement groups in freecad. these are manual position controls, not a motion simulation, and the belts only show the saved position.
+
+## STEP files
+
+- [BaseEnd-Idle.step](cad/step/BaseEnd-Idle.step)
+- [BaseEnd-Powered.step](cad/step/BaseEnd-Powered.step)
+- [ElectronicsHousing-Lid.step](cad/step/ElectronicsHousing-Lid.step)
+- [ElectronicsHousing.step](cad/step/ElectronicsHousing.step)
+- [FingerDial.step](cad/step/FingerDial.step)
+- [PenSlider.step](cad/step/PenSlider.step)
+- [RaftMount.step](cad/step/RaftMount.step)
+- [ServoArm.step](cad/step/ServoArm.step)
+- [Y-Pen-End.step](cad/step/Y-Pen-End.step)
+- [Y-Servo-Housing.step](cad/step/Y-Servo-Housing.step)
+
+the [step files](cad/step) are cleaned solids from the original meshes, so they dont have sketch history. the [stls](cad/stl) use millimetres. import them at 100% scale, one of each and two fingerdials. the lid lettering comes from the [hack club flag](https://hackclub.com/brand/). a and b use solid silhouette holes so there arent any loose centres or connecting strips.
+
+the servo housing now has a 5.2mm clearance opening for the nominal 4.8mm output shaft. if youve already printed it, check that opening and file it slightly wider if needed. the other printed part dimensions are unchanged.
+
+i still need to check the actual servo fit, m5 pen-idler axle fit, belt tension, switch actuation and full travel before calling the mechanical build tested. belt teeth and the folded ends inside the clamps arent shown in the cad. the three m3x10 carriage bolts each need 3mm of washers so they dont bottom out in the rail block. check the actual screw engagement before tightening them.
 
 using it
 
@@ -24,15 +45,15 @@ the firmware compiles for an uno and has passed simulated command and switch che
 
 wiring
 
-![wiring diagram](wiring.png)
+![wiring diagram](images/wiring.png)
 
 usb powers the uno. set the buck converter to 5.00v before connecting the servo or fan. all grounds connect together, but dont connect the buck's 5v output to the uno's 5v pin. check driver pin labels and motor coil pairs before powering it up.
 
 schematic
 
-![power and motors](schematic.png)
+![power and motors](images/schematic.png)
 
-![switches, servo and fan](schematic-aux.png)
+![switches, servo and fan](images/schematic-aux.png)
 
 theres no custom pcb, just the uno, shield and modules shown here. d11 may be labelled z+ on the shield, so check continuity. set the drivers for 16 microsteps and set their current limit using the instructions for your exact tmc2208 carrier.
 
@@ -41,3 +62,4 @@ parts and cost
 the [bom](bom.csv) has the quantities, links and prices in usd, with a $64.62 total before shipping, rod cutting and reprints. the uno, shield and printed parts are already owned, so those are marked as zero new cost. local items are estimates, and their links are references rather than quotes.
 
 prices and stock were checked on 5 december 2026. the conversion uses the ecb rates from 4 december, about 92.979354 inr per usd. the exact rate and source links are in the csv. check the adapter has a 5.5 x 2.1mm centre-positive plug before buying it.
+
